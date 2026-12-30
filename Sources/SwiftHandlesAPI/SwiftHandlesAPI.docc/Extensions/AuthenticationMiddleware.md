@@ -49,7 +49,7 @@ let authMiddleware = AuthenticationMiddleware(
 // Create custom client
 let customClient = Client(
     serverURL: URL(string: "https://api.handle.me")!,
-    transport: URLSessionTransport(),
+    transport: GuardedTransport(),
     middlewares: [authMiddleware]
 )
 

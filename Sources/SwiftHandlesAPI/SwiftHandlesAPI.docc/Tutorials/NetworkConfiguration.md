@@ -229,7 +229,7 @@ configuration.timeoutIntervalForRequest = 30
 configuration.timeoutIntervalForResource = 60
 
 let session = URLSession(configuration: configuration)
-let transport = URLSessionTransport(configuration: .init(session: session))
+let transport = GuardedTransport(wrapping: URLSessionTransport(configuration: .init(session: session)))
 
 // Create custom middleware stack
 let middleware = AuthenticationMiddleware(

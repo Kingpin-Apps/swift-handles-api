@@ -89,7 +89,7 @@ extension HTTPField.Name {
 /// )
 /// let client = Client(
 ///     serverURL: serverURL,
-///     transport: URLSessionTransport(),
+///     transport: GuardedTransport(),
 ///     middlewares: [middleware]
 /// )
 /// ```
@@ -315,7 +315,7 @@ public struct Handles {
         
         self.client = client ?? Client(
             serverURL: serverURL,
-            transport: URLSessionTransport(),
+            transport: GuardedTransport(),
             middlewares: (self.apiKey != nil) ? [AuthenticationMiddleware(authorizationHeaderFieldValue: self.apiKey!)] : []
         )
     }

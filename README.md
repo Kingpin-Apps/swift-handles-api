@@ -257,6 +257,18 @@ do {
 }
 ```
 
+## Untrusted Answers and Redirects
+
+The default client sends requests through `GuardedTransport`. It:
+
+- follows a redirect only on the same scheme, host and port, so your API key never reaches another server
+- keeps no cache on disk or in memory
+- throws for JSON nested more than 128 levels deep, which could otherwise exhaust the stack
+- drops repeated `Content-Type` parameters, which would otherwise stop the process
+- throws for a path value of `.` or `..`, which would change the route
+
+A `Client` you build yourself does not get this by default. Give it `GuardedTransport()`, or `GuardedTransport(wrapping: yourTransport)` (your own transport then decides about redirects and caching).
+
 ## Data Models
 
 ### Handle
